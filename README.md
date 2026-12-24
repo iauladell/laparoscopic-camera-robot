@@ -53,6 +53,12 @@ Random movements did not make much sense, so we followed the camera of a gallbla
 | 13 | DOWN | last safety check |
 | 14 | LEFT | back to the initial position |
 
+In our presentation we had a slide for each part of the operation. [See them all (PDF)](docs/presentation.pdf).
+
+<a href="docs/presentation.pdf"><img src="images/simulated_steps.jpg" alt="Six slides with what the camera would see in each step of the operation" width="760"></a>
+
+*We made these images with AI, to show what the camera would see. They are not from a real patient, and the robot worked with a styrofoam model.*
+
 After that, the program tries to go too far in the four directions, to show that the limits work.
 
 ## How the program works
