@@ -9,15 +9,19 @@
   // Depen del que s’hagi seleccionat i que haguem canviat a TRUE, doncs el movem d’una manera o una altre
   if (UP==true)
     pitch=pitch+augment_graus
+    //putln("intentem moure'ns 2 graus cap a dalt")
   endIf
   if (DOWN==true)
     pitch=pitch-augment_graus
+    //putln("intentem moure'ns 2 graus cap abaix")
   endIf
   if (RIGHT==true)
     yaw=yaw+augment_graus
+    //putln("intentem moure'ns 2 graus cap a la dreta")
   endIf
   if (LEFT==true)
     yaw=yaw-augment_graus
+    //putln("intentem moure'ns 2 graus cap a l'esquerra")
   endIf
   if (IN==true)
     profunditat=profunditat+1

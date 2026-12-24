@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="traiem_vesicula" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  
+  // L'operació que em volgut dur a terme (de manera esquemàtica), és una Colecistectomia laparoscòpica (treure la vesícula)
+  // El que volem amb la càmera i els moviments que fem és primer orientar-se, després anar a buscar la zona de la vesícula (dreta i amunt), 
+  // comprovar que tot està bé, mirar altres quadrants (així fem més mov), i acabar tornant a la pos inicial per demostrar després els nostres límits.
+  
+  // ------------------- PAS 1 --&gt; IN (+20mm) i passem de 60 a 80 mm ----------------------------------------------------------
+  // Bàsicament el que fem és entrar suaument dins la cavitat per començar a veure alguna cosa amb sentit
+  // A la presentació --&gt; podem foto de com entrem en el trocar.
+  IN=(i==0)
+  if(i==0)
+    putln("[Pas 1] Entrem 20 mm amb la càmera per tenir una vista general i començar a orientar-nos dins el pacient.")
+  endIf
+  
+  // ------------------- PAS 2 --&gt; RIGHT (+2 graus)  ----------------------------------------------------------
+  // La idea amb això és buscar amb la càmera el quadrant superior dret, on hi ha fetge i la vesícula.
+  // A la presentació --&gt; una imatge on es pot començar a veure el fetge
+  if(i==1)
+    putln("[Pas 2] Girem 2 graus cap a la dreta per buscar el quadrant superior dret (normalment trobem fetge i vesícula).")
+  endIf
+  
+  // ------------------- PAS 3 --&gt; UP (+2 graus)  --------------------------------------------------------------
+  // Aquí bàsicament és per pujar una mica perquè el fetge normalment cau a dalt del camp de visió.
+  // A la presentació --&gt; fetge ocupant la part superior del camp
+  if(i==2)
+    putln("[Pas 3] Pugem 2 graus per apuntar una mica més cap a dalt perquè el fetge es troba una mica a la part superior.")
+  endIf
+  
+  // ------------------- PAS 4 --&gt; RIGHT (+2 graus)  ----------------------------------------------------------
+  // La idea amb això és acabar d'encuadrar la vesícula.
+  // A la presentació --&gt; vesícula més centrada
+  if(i==3)
+    putln("[Pas 4] Movem un altre cop 2º a la dreta per acabar d'enquadrar la vesícula.")
+  endIf
+  
+  // ------------------- PAS 5 --&gt; OUT (-20 mm) i passem de 80 a 60 mm ----------------------------------------------------------
+  // Trec una mica la càmera per poder veure-ho tot amb prespectiva
+  // A la presentació --&gt; la foto de la vesícula però que es vegi més de lluny
+  if(i==4)
+    putln("[Pas 5] Surtim 20 mm pem treure una mica de zoom per guanyar perspectiva i veure-ho tot millor.")
+  endIf
+  
+  // ------------------- PAS 6 --&gt; DOWN (-2 graus)  ----------------------------------------------------------
+  // Baixo lleugerament per veure millor la part inferior, on podria haver-hi líquid o instruments.
+  // A la presentació --&gt; que es vegi la foto però una mica més abaix
+  if(i==5)
+    putln("[Pas 6] Baixem 2º per mirar la part més inferior, per si hi ha líquid, instruments o algo cosa fora de lloc.")
+  endIf
+  
+  // ------------------- PAS 7 --&gt; LEFT (-2 graus)  ----------------------------------------------------------
+  // La veritat que he fet aquest moviment per ensenyar-lo, però també en la nostre operació ens pot servir per a comprovar que no hi hagi res estrany fora de la zona objectiu.
+  // A la presentació --&gt; moviment cap a zona central
+  if(i==6)
+    putln("[Pas 7] Girem 2 graus cap a l'esquerra per fer una comprovació ràpida fora de la zona principal, per seguretat.")
+  endIf
+  
+  // ------------------- PAS 8 --&gt; IN (+20mm) i passem de 60 a 80 mm  ----------------------------------------------------------
+  // Tornem a entrar una mica per així veure millor els detalls d'estructures fines (conductes, vasos...).
+  // A la presentació --&gt; imatge de més aprop
+  if(i==7)
+    putln("[Pas 8] Tornem a entrar 20 mm perquè ara volem veure detalls més fins, com conductes o vasos.")
+  endIf
+  
+  
+  // ------------------- PAS 9 --&gt; LEFT (-2 graus)  ----------------------------------------------------------
+  // Fem un altre mov a l’esquerra per poder veure el quadrant superior esquerre (melsa i estómac).
+  // A la presentació --&gt; una foto del quadrant esquerre del cos
+  if(i==8)
+    putln("[Pas 9] 2º a l'esquerra per mirar el quadrant superior esquerre (melsa i estómac) i confirmar que tot està bé.")
+  endIf
+  
+  // ------------------- PAS 10 --&gt; UP (+2 graus)  --------------------------------------------------------------
+  // Aquí bàsicament és per pujar una mica per veure el quadrant des de la seva part alta.
+  // A la presentació --&gt; la foto d'abans però des de una visió una mica més amunt
+  if(i==9)
+    putln("[Pas 10] Pujem 2 graus ara per poder mirar la part alta d'aquest quadrant per acabar d'explorar-lo bé.")
+  endIf
+  
+  // ------------------- PAS 11 --&gt; OUT (-20 mm) i passem de 80 a 60 mm ----------------------------------------------------------
+  // Trec una mica la càmera per treure una mica de zoom
+  // A la presentació --&gt; la foto però que es vegi més de lluny
+  if(i==10)
+    putln("[Pas 11] Surtim un altre cop 20 mm per tornar a treure zoom perquè, per orientar-nos, és millor veure més espai.")
+  endIf
+  
+  // ------------------- PAS 12 --&gt; RIGHT (+2 graus)  ----------------------------------------------------------
+  // Torno cap al centre-dreta per ja anar tornant cap a la zona del principi
+  // A la presentació --&gt; tornem cap al fetge
+  if(i==11)
+    putln("[Pas 12] Girem 2 graus a la dreta per tornar cap al centre-dreta per anar cap a la zona del princi (fetge i vesícula).")
+  endIf
+  
+  // ------------------- PAS 13 --&gt; DOWN (-2 graus)  ----------------------------------------------------------
+  // Baixo una mica per veure millor la zona inferior per seguretat (sagnat, líquid...).
+  // A la presentació --&gt; part inferior del fetge
+  if(i==12)
+    putln("[Pas 13] Baixem 2 graus per fer una última revisió de seguretat a la part inferior abans d'acabar (sagnat, líquid...).")
+  endIf
+  
+  // ------------------- PAS 14 --&gt; LEFT (-2 graus)  ----------------------------------------------------------
+  // Per tornar a la pos inicial (yaw i raw = 0 i L = 60 des del trocar)
+  // A la presentació --&gt; mateixa foto que al principi 
+  if(i==13)
+    putln("[Pas 14] I ara 2º cap l'esquerra per tornar ja cap a la posició inicial")
+  endIf
+  
+  
+  // ESCRIVIM SEQÜÈNICIA
+  RIGHT=(i==1) or (i==3) or (i==11)
+  LEFT=(i==6) or (i==8) or (i==13)
+  UP=(i==2) or (i==9)
+  DOWN=(i==5) or (i==12)
+  IN =(i==7) or (i==0)
+  OUT =(i==4) or (i==10)
+  
+end</code>
+    </source>
+  </program>
+</programList>

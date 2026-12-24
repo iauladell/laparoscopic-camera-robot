@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="refem_mov" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // Depen del que s’hagi seleccionat i que haguem canviat a TRUE, doncs el movem d’una manera o una altre. Bàsicament desfem el mov que haviem fet,
+  // ja que transpassem els límits i no realitzem aquest moviment, mostrant un error per a pantalla
+  if (UP==true)
+    pitch=pitch-augment_graus
+  endIf
+  if (DOWN==true)
+    pitch=pitch+augment_graus
+  endIf
+  if (RIGHT==true)
+    yaw=yaw-augment_graus
+  endIf
+  if (LEFT==true)
+    yaw=yaw+augment_graus
+  endIf
+  if (IN==true)
+    profunditat=profunditat-1
+    L=L-augment_profund
+  endIf
+  if (OUT==true)
+    profunditat=profunditat+1
+    L=L+augment_profund
+  endIf
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

@@ -7,30 +7,70 @@
     <source>
       <code>begin
   // --------- DEFINIM EINA I VELOCITATS --------------------------------------
-  // eina_camera  --&gt; Aquesta seria la punta de la camara
-  // eina_pivot   --&gt; (afegim l'eina de pivot per girar al voltant del trocar)
+  // eina_camera  --&gt; Aquesta seria la punta de la camara (tota la longitud). És perfecte per a quan movem la càmera cap endins i cap enfora
+  // eina_pivot   --&gt; Aquesta és l'eina que fem servir per fer moviments de rotació des del trocar. És a dir, seria l'eina a una distància que hi ha entre l'ET del robot a aquest pivot.
+  // en el nostre cas, nosaltres hem definit 3 eines pivot, una en la que pivotem a 60 mm de l'eina, una a 40mm (la pujem 20 mm), i una a 80 mm (la baixem 20 mm).
+  // si volguessim fer més moviment cap abaix i cap amunt, llavors hauriem de definir altres eines.
   velocitat_rap.vel=60
-  //Per quan fem MoveJ
+  //Per quan fem MoveJ (ens permetem anar a més velocitat perquè són moviments segurs)
   velocitat_lent.vel=30
+  //Per quan fem MoveL (moviments on es necessita anar en compte, perquè ja ens estem apropant a zones sensibles del pacient, 
+  // i qualsevol imperfecció o moviment brusc, pot fer-li mal i perillar la seva salut)
   vel_mov_suaus.vel=5
-  //Per quan fem MoveL
-  // Hem d’ensenyar aquests punts al robot abans de començar
-  // point HOME, WORK, TROCAR; --&gt; TROCAR amb Z apuntant cap endins del pacient
-  // Hem dit que cada opció incrementaria una mica (en graus o en mm)
+  // Aquí ja hem posat una velocitat molt petita perquè són moviments on es necessita molta precisió, ja que fem servir aquesta
+  // velocitat quan movem l'eina dins del trocar, i quan ja estem operant al pacient. Aquí, estem dins del cos de la persona per tant
+  // estem treballant al costat de zones molt sensibles i que desviar-se uns milimetres pot ser molt perjudicial ja que podria tocar
+  // alguna zona que causi mal al pacient. 
+  
+  // ---------- DEFINIM PUNTS QUE HA DE SABER EL ROBOT ------------------
+  // Hi ha una sèrie de punts que hem guardat del robot que son posicions que volem que aquest accedeixi durant la nostre operació.
+  // inifi --&gt; Per treballar de manera segura, començarem i acabarem sempre en la posició de home, que és el robot amb tots els eixos sent 0
+  // PROVA_1_INICI --&gt; Simplement és un punt una mica més al costat d'on volem treballar, per començar ja a preparar-ho tot. És perfecte per col·locar la nostre eina o 
+  // mirar que tot estigui bé, rectificar la seva col·locació... Bàsicament és el robot col·locat a una alçada perquè poguem manipular l'eina i comprovar que la seva
+  // posició sigui correcte. 
+  // PROVA_2_TREBALL --&gt; Aquesta és la posició de treball, molt més aprop del trocar i bàsicament és un punt prop del pacient, segur, que 
+  // serveix per anar apropant-nos cada cop més, anar comprovant que tot estigui bé i en cas de que hi hagi algun error, poder retrocedir
+  // a aquesta posició, sense estar en contacte amb el cos del pacient i manipular el que es necessiti. La posició INI és perfecte per
+  // treure, canviar.. l'eina perquè està molt més allunyada del pacient, però la de TREBALL és perfecte per veure que tot estigui be o estar
+  // prop del pacient sense que l'eina estigui en contacte amb ell. Per moments de decisió, de pausa...
+  // PROVA_3_TROCAR --&gt; Aquest punt ja és el punt en el qual està la insició a través de la qual mourem la càmera. L'hem marcat a partir de 
+  // quan la punta de la nostre càmera toca el forat, per tant, des d'eina càmera. 
+  
+  
+  // ---------- DEFINIM MOVIMENTS DE L'EINA QUAN ESTIGUEM OPERANT ------------------
+  // Hem decidit que per seguretat, en cada opció incrementaria una mica (en graus o en mm). Per les rotacions, hem posat 2 graus. 
+  // Al principi feiem 4 però en tan sols dos moviments ja estavem tocant les parets de la nostre "panxa", cosa que es passava dels límits
+  // Per pujar i baixar, partint de que ja comencem a 60 mm de profunditat, hem decidit només moure'ns 20 mm cap amunt i 20 mm cap abaix en cada mov
   augment_graus=2
   augment_profund=20
-  // Estat actual (angles i profunditat)
+  // Estat actual (angles i profunditat). Al principi, volem l'eina totalment recta, sense cap rotació, per això posem tant pitch com yaw a 0
   pitch=0
   // que després serà per moure amunt i avall
   yaw=0
   // que després serà per moure esquerra i dreta
   L=60
+  // La L l'hem posat a 60 mm ja que com hem dit, el punt trocar és el punt en que la punta de l'eina toca el forat, però per operar, 
+  // hem d'entrar aquesta eina. Per això, baixem l'eina càmera 60 mm, una profunditat que hem vist bona per poder veure els organs 
+  // necessaris i que després tinguem marge per ensenyar que podem tan pujar-la com baixar-la. Per això, també, l'eina_pivot_mig l'hem marcat
+  // com la distància que hi ha entre l'ET i la llargada de l'eina menys aquests 60 mm que hem baixat. Com hem dit, quan fem rotacions
+  // treballarem amb aquesta eina_pivot, ja que és molt important que la movem des de l'incisió, perquè no es desplaci d'allà
   
+  
+  // ---------- DEFINIM ALTRES PUNTS ------------------
+  // per a fer proves i per a seguretat, hem determinat altres punts a partir dels que ja teniem. Per exemple està el trocar segur
+  // que no deixa de ser un punt que dista 100 mm del trocar. D'aquesta manera, podem entrar en ell de manera següra amb movL. El que ens 
+  // va passar en un principi és que anavem directament amb moveJ de manera que això feia que xoques amb la nostre panxa i mogués la nostre
+  // maqueta. A la realitat, això hagues portat a un tall en el pacient cosa que no pot passar. Després ja, vam veure que haviem d'accedir a 
+  // aquest amb movL per moure'ns totalment rectes. Per això, anem a un punt que està a 100 mm Z més cap amunt, i després baixem fins al 
+  // punt crític amb un moveL de manera segura. 
+  // L'altre punt era per poder agafar els punts límits que volem demostrar, i simplement és el punt on baixem l'eina, és a dir, 
+  // el punt del TROCAR desplaçat 60 mm cap abaix (Z). Aquest és el punt des del qual treballem. 
   trocar_segur=appro(PROVA_3_TROCAR,{0,0,-L,0,0,0})
   pivotar_limits = appro(PROVA_3_TROCAR,{0,0,L,0,0,0})
   
-  // que serà per marcar la profunditat inicial (mm) (hem de mirar-ho, per exemple 180)
-  // Com que no tenim botons encara, hem pensat que el més senzill era simular-ho amb booleans
+  // ---------- DEFINIM VARIABLES BOOLEANES QUE ENS MARCARAN ELS MOVIMENTS ------------------
+  // la nostre idea és determinar els moviments amb botos. Per tant, si el metge vol mpure'ns cap a la dreta, pica el boto RIGHT i
+  // es produeix aquest moviment. Ara bé, com que no tenim botons encara, hem pensat que el més senzill era simular-ho amb booleans
   ENABLE=true
   UP=false
   DOWN=false
@@ -38,18 +78,19 @@
   RIGHT=false
   IN=false
   OUT=false
+  zona_segura = true
+  
+
   // AFEGIM LÍMITS DE SEGURETAT:
-  L_min=100
-  // profunditat mínima (no sortir massa)
-  L_max=300
-  // profunditat màxima (no entrar massa)
-  pitch_min=-45
+  // Per fer la prova, hem partit del punt on treballem, i hem marcat 4 punts, que són màxim rx, mínim rx, màxim ry i mínim ry que podem fer seguits.
+  // obviament això és molt més complex, però hem fet una demostració bàsica
+  pitch_min = massarxmenys.trsf.rx
   // inclinació màxima avall
-  pitch_max=45
+  pitch_max = massarxmes.trsf.rx
   // inclinació màxima amunt
-  yaw_min=-60
+  yaw_min = massarymenys.trsf.ry
   // gir màxim cap a l'esquerra
-  yaw_max=60
+  yaw_max = massarymes.trsf.ry
   // gir màxim cap a la dreta
   // Fem un comptador per saber quants cops hem baixat l'eina o hem pujat, i així saber amb quina eina_pivot hem de treballar
   profunditat=0

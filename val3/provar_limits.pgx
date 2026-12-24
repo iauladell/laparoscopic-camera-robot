@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="provar_limits" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+// Res, funció bàsicament per a provar  
+  UP= (i==26) or (i==27) or (i==28) 
+  LEFT = (i == 23) or (i == 24) or (i==25)
+  DOWN = (i == 18) or (i == 19) or (i == 20) or (i==21) or (i==22)
+  RIGHT = (i == 14) or (i == 15) or (i == 16) or (i == 17)
+end</code>
+    </source>
+  </program>
+</programList>

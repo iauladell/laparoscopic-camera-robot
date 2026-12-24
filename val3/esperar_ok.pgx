@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="esperar_ok" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+
+  putln("--------------------------------------------------")
+  putln("Prem F1 per continuar amb el següent moviment")
+  putln("--------------------------------------------------")
+
+  continuar = -1
+  
+  do
+    continuar = getKey()
+    delay(0) 
+    // Important per no saturar la CPU
+  until (continuar == 271)
+end</code>
+    </source>
+  </program>
+</programList>

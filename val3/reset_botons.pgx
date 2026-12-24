@@ -6,12 +6,18 @@
     <localSection />
     <source>
       <code>begin
+  // Obviament, després de cada moviment, hem de posar tots els botons a false per dur a terme el segon moviment. Si no fessim aquest
+  // pas, el que passaria és que s'anirien acomulant variales a true duent en cada volta del bucle més moviments. Per exemple,
+  // fem primer un mov a la dreta, de manera que RIGHT = true. Si no reiniciem aquests botons, i després marquem un a l'esquerra, 
+  // de manera que ara tindrem LEFT = true i RIGHT = true, i això, amb el codi que tinc farà que faci tan un mov a l'esquerra com 
+  // un altre moviment a la dreta. I això si anem fent voltes doncs s'anirà acomulant. 
   UP=false
   DOWN=false
   LEFT=false
   RIGHT=false
   IN=false
   OUT=false
+  zona_segura = true
 end
 
       </code>

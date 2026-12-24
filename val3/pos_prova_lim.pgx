@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="pos_prova_lim" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // Bàsicament per a fer les proves, doncs ens va bé tornar a la posició del trocar, per poder demostrar que si ens movem molt en 
+  // direcció rx o ry, que hi ha límits que no ho permeten. Normalment no fariem això, però és per la demostració.
+  pitch = 0
+  yaw = 0
+  movel(PROVA_3_TROCAR,eina_pivot_mig,vel_mov_suaus)
+end</code>
+    </source>
+  </program>
+</programList>

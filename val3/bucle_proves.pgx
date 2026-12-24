@@ -6,23 +6,42 @@
     <localSection />
     <source>
       <code>begin
-  for i=0 to 9
-    call trajectoria_fer()
+  for i=0 to 28
+    //call trajectoria_fer()
+    if(i&lt;14)
+      call traiem_vesicula()
+    else
+      call provar_limits()
+      if(i==14)
+        putln ("Ensenyem els limits que hem posat en cada direcció")
+      endIf
+    endIf
     waitEndMove()
-    if (ENABLE==true)
+    if(ENABLE==true)
       call actualitzem_pos()
       waitEndMove()
-      //call limit_seguretat()
+      call limit_seguretat()
       waitEndMove()
-      call fem_rotacions()
-      waitEndMove()
-      call fem_profunditat()
-      waitEndMove()
+      if(zona_segura == true)
+        call fem_rotacions()
+        waitEndMove()
+        call fem_profunditat()
+        waitEndMove()
+        //putln("moviment: " + toString(".1",i) + "FET")
+      else
+        call pos_prova_lim()
+        //putln("anem per la volta: " + toString(".1",i))
+        waitEndMove()
+        call esperar_ok()
+      endIf
     else
       putln("No es vol moure la càmera ja que ENABLE = false")
     endIf
     call reset_botons()
     waitEndMove()
+    if(i&lt;14)
+      call esperar_ok()
+    endIf
   endFor
 end
 

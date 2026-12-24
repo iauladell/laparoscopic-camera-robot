@@ -8,13 +8,18 @@
     <program file="anar_profund.pgx" />
     <program file="anem_pos_ini.pgx" />
     <program file="bucle_proves.pgx" />
+    <program file="esperar_ok.pgx" />
     <program file="fem_profunditat.pgx" />
     <program file="fem_rotacions.pgx" />
     <program file="inici_variables.pgx" />
     <program file="limit_seguretat.pgx" />
+    <program file="pos_prova_lim.pgx" />
+    <program file="provar_limits.pgx" />
+    <program file="refem_mov.pgx" />
     <program file="reset_botons.pgx" />
     <program file="start.pgx" />
     <program file="stop.pgx" />
+    <program file="traiem_vesicula.pgx" />
     <program file="trajectoria_fer.pgx" />
   </programSection>
   <dataSection>

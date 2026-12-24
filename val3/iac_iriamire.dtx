@@ -23,6 +23,9 @@
     <bool name="UP" public="false">
       <valueBool value="false" index="0" />
     </bool>
+    <bool name="zona_segura" public="false">
+      <valueBool value="false" index="0" />
+    </bool>
   </boolSection>
   <configRsSection />
   <configSection />
@@ -81,23 +84,32 @@
     <num name="pitch" public="false">
       <valueNum value="0" index="0" />
     </num>
-    <num name="pitch_max" public="false">
-      <valueNum value="45" index="0" />
-    </num>
-    <num name="pitch_min" public="false">
-      <valueNum value="-45" index="0" />
-    </num>
     <num name="profunditat" public="false">
       <valueNum value="0" index="0" />
     </num>
     <num name="yaw" public="false">
       <valueNum value="0" index="0" />
     </num>
-    <num name="yaw_max" public="false">
-      <valueNum value="60" index="0" />
+    <num name="rx_d" public="false">
+      <valueNum value="0" index="0" />
+    </num>
+    <num name="ry_d" public="false">
+      <valueNum value="0" index="0" />
+    </num>
+    <num name="pitch_min" public="false">
+      <valueNum value="0" index="0" />
+    </num>
+    <num name="pitch_max" public="false">
+      <valueNum value="0" index="0" />
     </num>
     <num name="yaw_min" public="false">
-      <valueNum value="-60" index="0" />
+      <valueNum value="0" index="0" />
+    </num>
+    <num name="yaw_max" public="false">
+      <valueNum value="0" index="0" />
+    </num>
+    <num name="continuar" public="false">
+      <valueNum value="0" index="0" />
     </num>
   </numSection>
   <pointRsSection />
@@ -236,6 +248,13 @@
       </valuePoint>
     </point>
     <point name="pivotar_limits" public="false">
+      <pFather alias="" name="world" fatherIndex="0" />
+      <valuePoint index="0">
+        <tpValue x="0" y="0" z="0" rx="0" ry="0" rz="0" />
+        <cpValue shoulder="ssame" elbow="esame" wrist="wsame" />
+      </valuePoint>
+    </point>
+    <point name="desti_prova" public="false">
       <pFather alias="" name="world" fatherIndex="0" />
       <valuePoint index="0">
         <tpValue x="0" y="0" z="0" rx="0" ry="0" rz="0" />

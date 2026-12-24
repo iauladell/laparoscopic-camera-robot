@@ -6,20 +6,20 @@
     <localSection />
     <source>
       <code>begin
-  // Ens posem a la posició inicial i després ja anem a la de treball
+  // Partint de la posició de home, després ens posem a la posició inicial i després ja anem a la de treball
   call anar_pos_home()
-  putln("Anant a la posició inicial...")
+  putln("Anant a la posició inicial del nostre programa")
   movej(PROVA_1_INICI,eina_camera,velocitat_rap)
-  putln("Anem a la posició de treball...")
+  putln("Anem a la posició de treball")
   movej(PROVA_2_TREBALL,eina_camera,velocitat_rap)
   // Movem la camara inicialment fins la posició i la profunditat que volem
   // 2) Ens apropem (encara fora) ja ben alineats
-  putln("anem cap al TROCAR...")
+  putln("Ens dirigim ja cap al TROCAR, on començarem a introduir la càmera dins del cos del pacient")
   movej(trocar_segur,eina_camera,velocitat_rap)
-  // Anem al TROCAR
+  // Anem al TROCAR de manera segura, linialment amb un move L
   putln("Arribem linealment al TROCAR")
   movel(PROVA_3_TROCAR,eina_camera,velocitat_lent)
-  putln("Comencem anant a la profunditat inicial de pivot")
+  putln("Comencem anant a la profunditat inicial de pivot, que és entrant 60 mm des del trocar")
   call anar_profund()
 end
 

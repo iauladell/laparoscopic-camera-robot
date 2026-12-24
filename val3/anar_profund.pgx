@@ -6,9 +6,10 @@
     <localSection />
     <source>
       <code>begin
-  // Calcula la posició destí a partir del TROCAR, profunditat L i angles actuals
+  // La posició destí serà moure la nostre eina des del TROCAR, fins a la profunditat L amb els angles pitch i yaw actuals
   desti=appro(PROVA_3_TROCAR,{0,0,L,pitch,yaw,0})
-  // Mou la càmera cap a aquesta profunditat
+  // Movem la càmera cap a aquesta profunditat, i ho fem amb eina_camera, que és la que tenim a la punta de la nostre eina. 
+  // Quan fem moviments de dins i de fora, nosaltres hem cregut que el millor era fer-ho amb aquesta eina
   movel(desti,eina_camera,velocitat_lent)
   waitEndMove()
 end

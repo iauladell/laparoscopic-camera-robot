@@ -6,20 +6,25 @@
     <localSection />
     <source>
       <code>begin
-  // Aquí, hem de fer-ho a partir del TROCAR, per evitar que es moguei. Per això, hem posat eina_pivot
-  if (UP==true) or (DOWN==true) or (LEFT==true) or (RIGHT==true)
+  // Aquí, hem de fer-ho a partir del TROCAR, per evitar que es moguei. Per això, hem posat eina_pivot i depen de quina 
+  // profunditat estem, doncs fem ús d'una eina o un altre. Si hem baixat 60 mm des del trocar, llavors fem servir la 
+  // eina_pivot_mig, i profunditat=0. Si pugem l'eina un cop, llavors ens trobem a 40 mm del trocar, i l'eina_pivot_out està a més 
+  // distància de l'ET del robot. Si hem baixat un cop, llavors ens trobem a 80 mm del trocar, de manera que eina_pivot_in està a 
+  // menys distància de l'ET del robot. 
+  if((UP==true) or (DOWN==true) or (LEFT==true) or (RIGHT==true))
+    //putln("fem rot")
     desti=appro(PROVA_3_TROCAR,{0,0,0,pitch,yaw,0})
-    if (profunditat==0)
+    if(profunditat==0)
       movel(desti,eina_pivot_mig,vel_mov_suaus)
-      putln("Ara estem amb l'eina del mig, perfecte per veure...")
+      //putln("Ara estem amb l'eina del mig, perfecte per veure...")
     endIf
-    if (profunditat==1)
+    if(profunditat==1)
       movel(desti,eina_pivot_in,vel_mov_suaus)
-      putln("Ara estem amb l'eina in, perfecte per veure...")
+      //putln("Ara estem amb l'eina in, perfecte per veure...")
     endIf
-    if (profunditat==-1)
+    if(profunditat==-1)
       movel(desti,eina_pivot_out,vel_mov_suaus)
-      putln("Ara estem amb l'eina out, perfecte per veure...")
+      //putln("Ara estem amb l'eina out, perfecte per veure...")
     endIf
     waitEndMove()
   endIf

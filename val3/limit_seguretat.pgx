@@ -7,32 +7,39 @@
     <source>
       <code>begin
   // AFEGEIXO LÍMITS, PER ASSEGURAR QUE NO ENS PASSEM
-  // Límit de profunditat
-  if (L&lt;L_min)
-    L=L_min
-    putln("No podem anar tan cap abaix, hi ha un límit")
-  endIf
-  if (L&gt;L_max)
-    L=L_max
-    putln("No podem anar tan cap amunt, hi ha un límit")
-  endIf
-  // Límit del pitch
-  if (pitch&lt;pitch_min)
-    pitch=pitch_min
-    putln(" ")
-  endIf
-  if (pitch&gt;pitch_max)
-    pitch=pitch_max
-    putln(" ")
-  endIf
-  // Límit del yaw
-  if (yaw&lt;yaw_min)
-    yaw=yaw_min
-    putln(" ")
-  endIf
-  if (yaw&gt;yaw_max)
-    yaw=yaw_max
-    putln(" ")
+  // Hem agafat 4 punts base, tal i com he explicat en la funció de inici_variables. Llavors, el que fem és comparar els rx i ry
+  // límits amb els que es mouria la nostre eina segons les opcions que ha dit el metge. He posat de prova perquè abans de moure
+  // ens hem d'assegurar que no passi cap d'aquests límits. 
+  // Un dels errors que tenia és que el + i - no era com pensava. En el cas del pitch, com més a la dreta ens movem (rx+), més negatiu
+  // és, per això ha de ser sempre més petit que el mínim (pq el mínim realment és el num major que pot passar). I sempre ha de ser més gran que el màxim, perquè el màxim vindria a ser
+  // el màxim de negatiu que pot ser. 
+  // Amb el yaw funciona diferent, i és tal i com sembla lògic. Més positiu és realment més positiu, per això, ho pot ser ni menor que 
+  // el mínim ni major que el màxim. He hagut de fer aquests putln que tinc comentats per poder adonar-me'n d'això. L'error abans,
+  // sense saber-ho, és que sempre em sortia que sortia dels límits. 
+  desti_prova=appro(PROVA_3_TROCAR,{0,0,L,pitch,yaw,0})
+  rx_d = desti_prova.trsf.rx
+  ry_d = desti_prova.trsf.ry
+  if((rx_d &gt; pitch_min) or (rx_d &lt; pitch_max) or (ry_d &lt; yaw_min) or (ry_d &gt; yaw_max))
+    putln("No podem realitzar aquest moviment, ja que estem sobrepassant els límits de seguretat")
+    if(rx_d &gt; pitch_min)
+      putln("Estem movent massa cap a l'esquerra. Rx actual: " + toString(".2", rx_d) + " | Limit sobrepassat: " + toString(".2", pitch_min))
+    endIf
+    if(rx_d &lt; pitch_max)
+      putln("Estem movent massa cap a la dreta. Rx actual: " + toString(".2", rx_d) + " | Limit sobrepassat: " + toString(".2", pitch_max))
+    endIf
+    if(ry_d &lt; yaw_min)
+      putln("Estem movent massa en down. Ry actual: " + toString(".2", ry_d) + " | Limit sobrepassat: " + toString(".2", yaw_min))
+    endIf
+    if(ry_d &gt; yaw_max)
+      putln("Estem movent massa en up. Ry actual: " + toString(".2", ry_d) + " | Limit sobrepassat: " + toString(".2", yaw_max))
+    endIf
+    // Hem entrat en una zona de perill i perjudicial per el pacient, per això, posem zona_segura com a false, cosa que farà que no
+    // duem a terme el nostre moviment
+    zona_segura = false
+    // És important que refem el mov que haviem fet. Per exemple si haviem considerat un moviment a la dreta, i hem fet pitch + augment_graus,
+    // doncs és important que el desfem, perquè sino, el problema és que no el mourem ara però al següent moviment aquesta variable ha estat canviada
+    // i es realitzara l'altre moviment i aquest també. Per això he fet una funció que refegi aquest moviment. 
+    call refem_mov()
   endIf
 end
 

@@ -7,12 +7,14 @@
     <source>
       <code>begin
   if (IN==true) or (OUT==true)
-    // Aqui el que fem és portar la nostre eina a la profunditat que se'ns ha dit, però canviant ara el trocar
-    if (IN==true)
-      putln("entrem l'eina 20 mm")
+    // Aqui el que fem és portar la nostre eina a la profunditat que se'ns ha dit, però canviant ara el trocar. És a dir, movem
+    // la nostre eina_càmera a la profunditat, però clar, ara el trocar dista a una distància diferent de l'ET del robot. Per això,
+    // haurem de canviar la nostre eina_pivot en funció de si pugem o baixem. 
+    if(IN==true)
+      //putln("entrem l'eina 20 mm i canviem l'eina pivot")
     endIf
     if (OUT==true)
-      putln("treiem l'eina 20 mm")
+      //putln("treiem l'eina 20 mm i canviem l'eina pivot")
     endIf
     call anar_profund()
   endIf
