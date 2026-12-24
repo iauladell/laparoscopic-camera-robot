@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="anar_profund" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // Calcula la posició destí a partir del TROCAR, profunditat L i angles actuals
+  desti=appro(PROVA_3_TROCAR,{0,0,L,pitch,yaw,0})
+  // Mou la càmera cap a aquesta profunditat
+  movel(desti,eina_camera,velocitat_lent)
+  waitEndMove()
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

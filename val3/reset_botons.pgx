@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="reset_botons" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  UP=false
+  DOWN=false
+  LEFT=false
+  RIGHT=false
+  IN=false
+  OUT=false
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

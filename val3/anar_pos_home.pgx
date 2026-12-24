@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="anar_pos_home" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  putln("Comencem i acabem sempre des de la mateixa pos")
+  movej(inifi,eina_camera,velocitat_rap)
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="fem_rotacions" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // Aquí, hem de fer-ho a partir del TROCAR, per evitar que es moguei. Per això, hem posat eina_pivot
+  if (UP==true) or (DOWN==true) or (LEFT==true) or (RIGHT==true)
+    desti=appro(PROVA_3_TROCAR,{0,0,0,pitch,yaw,0})
+    if (profunditat==0)
+      movel(desti,eina_pivot_mig,vel_mov_suaus)
+      putln("Ara estem amb l'eina del mig, perfecte per veure...")
+    endIf
+    if (profunditat==1)
+      movel(desti,eina_pivot_in,vel_mov_suaus)
+      putln("Ara estem amb l'eina in, perfecte per veure...")
+    endIf
+    if (profunditat==-1)
+      movel(desti,eina_pivot_out,vel_mov_suaus)
+      putln("Ara estem amb l'eina out, perfecte per veure...")
+    endIf
+    waitEndMove()
+  endIf
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

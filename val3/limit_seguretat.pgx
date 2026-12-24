@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="limit_seguretat" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // AFEGEIXO LÍMITS, PER ASSEGURAR QUE NO ENS PASSEM
+  // Límit de profunditat
+  if (L&lt;L_min)
+    L=L_min
+    putln("No podem anar tan cap abaix, hi ha un límit")
+  endIf
+  if (L&gt;L_max)
+    L=L_max
+    putln("No podem anar tan cap amunt, hi ha un límit")
+  endIf
+  // Límit del pitch
+  if (pitch&lt;pitch_min)
+    pitch=pitch_min
+    putln(" ")
+  endIf
+  if (pitch&gt;pitch_max)
+    pitch=pitch_max
+    putln(" ")
+  endIf
+  // Límit del yaw
+  if (yaw&lt;yaw_min)
+    yaw=yaw_min
+    putln(" ")
+  endIf
+  if (yaw&gt;yaw_max)
+    yaw=yaw_max
+    putln(" ")
+  endIf
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

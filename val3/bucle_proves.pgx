@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="bucle_proves" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  for i=0 to 9
+    call trajectoria_fer()
+    waitEndMove()
+    if (ENABLE==true)
+      call actualitzem_pos()
+      waitEndMove()
+      //call limit_seguretat()
+      waitEndMove()
+      call fem_rotacions()
+      waitEndMove()
+      call fem_profunditat()
+      waitEndMove()
+    else
+      putln("No es vol moure la càmera ja que ENABLE = false")
+    endIf
+    call reset_botons()
+    waitEndMove()
+  endFor
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

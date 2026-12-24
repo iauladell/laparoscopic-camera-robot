@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="anem_pos_ini" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // Ens posem a la posició inicial i després ja anem a la de treball
+  call anar_pos_home()
+  putln("Anant a la posició inicial...")
+  movej(PROVA_1_INICI,eina_camera,velocitat_rap)
+  putln("Anem a la posició de treball...")
+  movej(PROVA_2_TREBALL,eina_camera,velocitat_rap)
+  // Movem la camara inicialment fins la posició i la profunditat que volem
+  // 2) Ens apropem (encara fora) ja ben alineats
+  putln("anem cap al TROCAR...")
+  movej(trocar_segur,eina_camera,velocitat_rap)
+  // Anem al TROCAR
+  putln("Arribem linealment al TROCAR")
+  movel(PROVA_3_TROCAR,eina_camera,velocitat_lent)
+  putln("Comencem anant a la profunditat inicial de pivot")
+  call anar_profund()
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

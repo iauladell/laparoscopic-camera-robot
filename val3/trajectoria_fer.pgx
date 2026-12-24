@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="trajectoria_fer" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // Aquí simulem els botons que tindria el cirurgià,
+  // i marquem la trajectòria que volem seguir simplement posant a TRUE
+  // el moviment que volem fer en cada pas (i)
+  // --- PAS 1 --------------------------------------------------------
+  // Inserció de la càmera i primera orientació general
+  // Entrem a la cavitat abdominal per tenir un overview inicial
+  //IN=(i==1)
+  // --- PAS 2 --------------------------------------------------------
+  // Pan cap a la dreta
+  // Busquem el quadrant superior dret (fetge / zona de la vesícula)
+  UP=(i==1) or (i==2) or (i==3)
+  // --- PAS 3 --------------------------------------------------------
+  // Petit ajust vertical
+  // Revisem millor l'àrea d'interès sense perdre el punt de pivot (trocar)
+  //UP = (i == 3)
+  // --- PAS 4 --------------------------------------------------------
+  // Reculada lleugera
+  // Ens allunyem una mica per recuperar context anatòmic i reorientar-nos
+  // UP=(i==2) or (i==8)
+  // --- PAS 5 --------------------------------------------------------
+  // Sweep cap a l'esquerra
+  // Comprovem que no hi hagi sagnat ni elements inesperats a l'altre quadrant
+  // LEFT=(i==3)
+  // --- PAS 6 --------------------------------------------------------
+  // Tornem cap al centre / objectiu principal
+  // Ens preparem per fixar la visió a la zona quirúrgica final
+  // RIGHT=(i==5) or (i==7)
+  // OUT=(i==6)
+  // IN=(i==9)
+  // begin
+  // Aquí simulem els botons que tindria el cirugià, i marquem la trajectoria que volem seguir, simplement posant a true
+  // el moviment que volem fer en cada pas
+  // RIGHT=(i==2) or (i==5)
+  // per exemple que primer es mogui dos cap a la dreta
+  //IN=(i==3)
+  //que vagi més cap endins
+  // UP=(i==1) or (i == 3) or (i==4)
+  // amunt
+  // IN=(i==1)
+  // OUT = (i==3)
+  // més cap endins
+  // LEFT=(i==4)or (i==6)
+  // esquerra
+  // DOWN=(i==2) or (i==5)
+  // avall
+  //end
+  // explicació per save
+  // si faig 3 RIGHT seguit, PROBLEMA, PQ TOCA --&gt; només deixo fer dos rights seguits (POSICIO --&gt; LIMIT RIGHTS)
+  // MARCO 4 POS PROHIBIDES I DEMOSTRO
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

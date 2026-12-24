@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="inici_variables" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // --------- DEFINIM EINA I VELOCITATS --------------------------------------
+  // eina_camera  --&gt; Aquesta seria la punta de la camara
+  // eina_pivot   --&gt; (afegim l'eina de pivot per girar al voltant del trocar)
+  velocitat_rap.vel=60
+  //Per quan fem MoveJ
+  velocitat_lent.vel=30
+  vel_mov_suaus.vel=5
+  //Per quan fem MoveL
+  // Hem d’ensenyar aquests punts al robot abans de començar
+  // point HOME, WORK, TROCAR; --&gt; TROCAR amb Z apuntant cap endins del pacient
+  // Hem dit que cada opció incrementaria una mica (en graus o en mm)
+  augment_graus=2
+  augment_profund=20
+  // Estat actual (angles i profunditat)
+  pitch=0
+  // que després serà per moure amunt i avall
+  yaw=0
+  // que després serà per moure esquerra i dreta
+  L=60
+  
+  trocar_segur=appro(PROVA_3_TROCAR,{0,0,-L,0,0,0})
+  pivotar_limits = appro(PROVA_3_TROCAR,{0,0,L,0,0,0})
+  
+  // que serà per marcar la profunditat inicial (mm) (hem de mirar-ho, per exemple 180)
+  // Com que no tenim botons encara, hem pensat que el més senzill era simular-ho amb booleans
+  ENABLE=true
+  UP=false
+  DOWN=false
+  LEFT=false
+  RIGHT=false
+  IN=false
+  OUT=false
+  // AFEGIM LÍMITS DE SEGURETAT:
+  L_min=100
+  // profunditat mínima (no sortir massa)
+  L_max=300
+  // profunditat màxima (no entrar massa)
+  pitch_min=-45
+  // inclinació màxima avall
+  pitch_max=45
+  // inclinació màxima amunt
+  yaw_min=-60
+  // gir màxim cap a l'esquerra
+  yaw_max=60
+  // gir màxim cap a la dreta
+  // Fem un comptador per saber quants cops hem baixat l'eina o hem pujat, i així saber amb quina eina_pivot hem de treballar
+  profunditat=0
+  // Punt TROCAR (fix) i pivot inicial
+  PIVOT=PROVA_3_TROCAR
+  // desti --&gt; creem una variable on guardarem la pose de destí que volem en cada moment. L’anem calculant en funció de les opcions que piquin, i per tant, en funció del TROCAR, dels angles (pitch, yaw) i de la   profunditat L.
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="start" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  userPage()
+  cls()
+  putln("Model Base de la Mireia i Iria")
+  enablePower()
+  call inici_variables()
+  waitEndMove()
+  call anem_pos_ini()
+  waitEndMove()
+  call bucle_proves()
+  waitEndMove()
+  call acabar_operacio()
+  waitEndMove()
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

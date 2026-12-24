@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="acabar_operacio" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  // tornem a la pos del TROCAR
+  movel(PROVA_3_TROCAR,eina_camera,velocitat_lent)
+  putln("sortim del TROCAR de manera segura")
+  movel(trocar_segur,eina_camera,velocitat_lent)
+  call anar_pos_home()
+end
+
+      </code>
+    </source>
+  </program>
+</programList>

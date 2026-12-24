@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<programList xmlns="ProgramNameSpace">
+  <program name="fem_profunditat" public="false">
+    <description />
+    <paramSection />
+    <localSection />
+    <source>
+      <code>begin
+  if (IN==true) or (OUT==true)
+    // Aqui el que fem és portar la nostre eina a la profunditat que se'ns ha dit, però canviant ara el trocar
+    if (IN==true)
+      putln("entrem l'eina 20 mm")
+    endIf
+    if (OUT==true)
+      putln("treiem l'eina 20 mm")
+    endIf
+    call anar_profund()
+  endIf
+end
+
+      </code>
+    </source>
+  </program>
+</programList>
