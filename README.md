@@ -10,7 +10,7 @@ In laparoscopic surgery somebody has to hold the camera, sometimes for hours. We
 
 ## The project in one page
 
-We presented it with this infographic. You can also open it [as a PDF](docs/infographic.pdf), or read the [full report](docs/report.pdf) (24 pages, with the code explained).
+We presented it with this infographic. You can also open it [as a PDF](docs/infographic.pdf), or read the [full report](docs/report.pdf): 24 pages with the tools, the calibration, each program explained, the tests and the conclusions.
 
 <a href="docs/infographic.pdf"><img src="images/infographic.jpg" alt="Infographic of the project: introduction, objective, tools, block diagram, results and conclusions" width="620"></a>
 
@@ -55,9 +55,16 @@ Random movements did not make much sense, so we followed the camera of a gallbla
 
 After that, the program tries to go too far in the four directions, to show that the limits work.
 
-## Where to start
+## How the program works
 
-`val3/start.pgx` → `inici_variables` → `anem_pos_ini` → `bucle_proves` (main loop: `traiem_vesicula` is the operation and `provar_limits` tests the limits) → `acabar_operacio`
+<img src="images/block_diagram.svg" alt="Block diagram of the program: start, set variables, initial position, and a loop of 29 movements. Each movement is checked against the safe limits before the robot moves. If it goes too far, the program says which limit it was and waits." width="720">
+
+Each box has the name of its file in [`val3`](val3), so you can follow the code with the diagram next to it. Start with `start.pgx`, and then `bucle_proves.pgx`.
+
+Two details that are easy to miss:
+
+- The orders are cleared after each movement (`reset_botons`). If not, "right" would still be active when we ask for "left", and the robot would do both.
+- When a limit is reached, the camera goes back to the centre. In a real operation we would not do this. It is only to test the next limit from the same place.
 
 You need Stäubli Robotics Suite to run it. This is the final version that we delivered. The comments in the code are in Catalan, and the report explains it in English.
 

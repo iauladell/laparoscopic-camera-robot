@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Block diagram of the robot program">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7d75"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8481f"/></marker></defs>
+<style>text{font-family:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif}.t{font-size:16.5px;font-weight:600;text-anchor:middle}.m{font-family:"IBM Plex Mono",Consolas,monospace;font-size:13.5px;text-anchor:middle}.l{font-size:14.5px;font-weight:600}.h{font-size:28px;font-weight:700;fill:#17231f}.s{font-size:17px;fill:#56655f}</style>
+<rect width="1000" height="1250" rx="16" fill="#ffffff"/>
+<text x="50" y="52" class="h">How the program works</text><text x="50" y="80" class="s">29 movements: 14 follow the steps of a gallbladder removal, 15 try to pass the limits</text>
+<rect x="50.0" y="109.0" width="190" height="62" rx="10" fill="#0c6b5c" stroke="#0c6b5c" stroke-width="2"/>
+<text x="145" y="135" class="t" fill="#ffffff">Start</text><text x="145" y="157" class="m" fill="#ffffff">start</text>
+<rect x="255.0" y="109.0" width="190" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="350" y="135" class="t" fill="#17231f">Set variables</text><text x="350" y="157" class="m" fill="#56655f">inici_variables</text>
+<rect x="475.0" y="109.0" width="230" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="590" y="135" class="t" fill="#17231f">Go to initial position</text><text x="590" y="157" class="m" fill="#56655f">anem_pos_ini</text>
+<path d="M240 140H253" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M445 140H473" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M590 171V236H500V247" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="50" y="208" width="900" height="920" rx="18" fill="none" stroke="#cdd6d0" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="72" y="195" width="226" height="28" fill="#ffffff"/>
+<text x="80" y="214" class="l" fill="#56655f" text-anchor="start">MAIN LOOP · bucle_proves</text>
+<path d="M500 250.0L645.0 300L500 350.0L355.0 300Z" fill="#e3f0ea" stroke="#0c6b5c" stroke-width="2"/><text x="500" y="306" class="t">First 14 movements?</text>
+<rect x="215.0" y="374.0" width="250" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="340" y="400" class="t" fill="#17231f">Next step of the operation</text><text x="340" y="422" class="m" fill="#56655f">traiem_vesicula</text>
+<rect x="535.0" y="374.0" width="250" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="660" y="400" class="t" fill="#17231f">Try to go too far</text><text x="660" y="422" class="m" fill="#56655f">provar_limits</text>
+<path d="M355 300H340V372" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M645 300H660V372" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="322" y="335" class="l" fill="#0c6b5c" text-anchor="middle">yes</text>
+<text x="680" y="335" class="l" fill="#0c6b5c" text-anchor="middle">no</text>
+<path d="M340 436V460H500V479" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M660 436V460H500" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M500 482.0L645.0 532L500 582.0L355.0 532Z" fill="#e3f0ea" stroke="#0c6b5c" stroke-width="2"/><text x="500" y="538" class="t">Robot enabled?</text>
+<path d="M500 582V608" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="520" y="602" class="l" fill="#0c6b5c" text-anchor="middle">yes</text>
+<path d="M645 532H718" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="680" y="522" class="l" fill="#0c6b5c" text-anchor="middle">no</text>
+<rect x="720.0" y="501.0" width="220" height="62" rx="10" fill="#ffffff" stroke="#6b7d75" stroke-width="2"/>
+<text x="830" y="527" class="t" fill="#17231f">Do not move</text><text x="830" y="549" class="m" fill="#56655f">warning on the screen</text>
+<rect x="365.0" y="609.0" width="270" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="500" y="635" class="t" fill="#17231f">Add the order to the angles</text><text x="500" y="657" class="m" fill="#56655f">actualitzem_pos</text>
+<path d="M500 671V695" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M500 697.0L665.0 750L500 803.0L335.0 750Z" fill="#e3f0ea" stroke="#0c6b5c" stroke-width="2"/><text x="500" y="751" class="t">Inside the safe limits?</text>
+<text x="500" y="770" class="m" fill="#56655f">limit_seguretat</text>
+<path d="M335 750H320V827" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M665 750H680V827" fill="none" stroke="#b8481f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#r)"/>
+<text x="302" y="785" class="l" fill="#0c6b5c" text-anchor="middle">yes</text>
+<text x="700" y="785" class="l" fill="#b8481f" text-anchor="middle">no</text>
+<rect x="185.0" y="829.0" width="270" height="62" rx="10" fill="#e3f0ea" stroke="#0c6b5c" stroke-width="2"/>
+<text x="320" y="855" class="t" fill="#17231f">Rotate around the entry point</text><text x="320" y="877" class="m" fill="#56655f">fem_rotacions</text>
+<path d="M320 891V914" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="185.0" y="916.0" width="270" height="62" rx="10" fill="#e3f0ea" stroke="#0c6b5c" stroke-width="2"/>
+<text x="320" y="942" class="t" fill="#17231f">Go in or out</text><text x="320" y="964" class="m" fill="#56655f">fem_profunditat</text>
+<rect x="545.0" y="829.0" width="270" height="62" rx="10" fill="#fbe9e1" stroke="#b8481f" stroke-width="2"/>
+<text x="680" y="855" class="t" fill="#17231f">Say which limit, back to centre</text><text x="680" y="877" class="m" fill="#56655f">refem_mov · pos_prova_lim</text>
+<path d="M680 891V914" fill="none" stroke="#b8481f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#r)"/>
+<rect x="545.0" y="916.0" width="270" height="62" rx="10" fill="#fbe9e1" stroke="#b8481f" stroke-width="2"/>
+<text x="680" y="942" class="t" fill="#17231f">Wait for OK</text><text x="680" y="964" class="m" fill="#56655f">esperar_ok</text>
+<path d="M320 978V1000H500V1016" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M680 978V1000H500" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="375.0" y="1017.0" width="250" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="500" y="1043" class="t" fill="#17231f">Clear the orders</text><text x="500" y="1065" class="m" fill="#56655f">reset_botons</text>
+<path d="M830 563V1048H628" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M375 1048H308" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="95.0" y="1017.0" width="210" height="62" rx="10" fill="#ffffff" stroke="#0c6b5c" stroke-width="2"/>
+<text x="200" y="1043" class="t" fill="#17231f">Wait for OK</text><text x="200" y="1065" class="m" fill="#56655f">only in the operation</text>
+<path d="M95 1048H76V236H500" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="60" y="640" width="32" height="150" fill="#ffffff"/>
+<text transform="translate(82 715) rotate(-90)" class="l" fill="#0c6b5c" text-anchor="middle">next movement</text>
+<path d="M500 1079V1160" fill="none" stroke="#6b7d75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="514" y="1112" class="l" fill="#0c6b5c" text-anchor="start">after 29 movements</text>
+<rect x="385.0" y="1163.0" width="230" height="62" rx="10" fill="#0c6b5c" stroke="#0c6b5c" stroke-width="2"/>
+<text x="500" y="1189" class="t" fill="#ffffff">Finish</text><text x="500" y="1211" class="m" fill="#ffffff">acabar_operacio</text>
+</svg>
